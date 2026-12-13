@@ -11,7 +11,7 @@ class MusicPlayer extends HTMLElement {
 
         const pls = [
             { text: "My music",     icon: "󰏒", link: "https://www.youtube.com/embed/videoseries?list=PLMcztts2Q0CQ" },
-            { text: "Relax music",  icon: "󰬇", link: "https://www.youtube.com/embed/videoseries?list=PLdyhT3rBkyQM" },
+            { text: "Relax music",  icon: "󰬇", link: "https://www.youtube.com/embed/videoseries?list=PLMcztts2Q0CQ" },
             { text: "Relax Noise",  icon: "󰒲", link: "https://www.youtube.com/watch?v=asBD4hFpH4Y&list=PL_ZAb4bRN3_1zpdSe9LcfxbilHUSiq6VR" },
             { text: "Justin Music", icon: "♫", link: "https://www.youtube.com/embed/videoseries?list=PLMOTAmst6KLw" }
         ].map(p => ({ ...p, id: new URL(p.link).searchParams.get("list") }));
