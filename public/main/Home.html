@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Home</title>
+	<link rel="stylesheet" href="../output.css">
+	<script src="../js/menu.js" defer></script>
+	<script src="../js/player.js" defer></script>
+</head>
+<body class="bg-slate-50">
+	<nav-menu class="fixed inset-y-0 left-0 w-[15%] z-40">
+
+	</nav-menu>
+
+	<music-player></music-player>
+	<div id="open-playmusic" class="z-40 group fixed flex cursor-pointer justify-center items-center right-2 md:right-5 font-nerd bottom-2 size-7 md:size-10 rounded-full  bg-slate-900 hover:bg-slate-950 hover:scale-110 shadow-[0_10px_40px_rgba(45,212,191,0.88)]">
+	    <span  class="text-slate-50 -ml-1 group-hover:text-slate-500 cursor-pointer transition-all duration-150"></span>
+	</div>
+
+	<main class="w-[85%] relative font-nerd min-h-screen ml-[15%]  bg-[url('./assets/img/ho.jpg')] bg-cover bg-center bg-no-repeat">
+	   <div id="open-note" class="group absolute flex cursor-pointer justify-center items-center right-5 top-2 size-7 sm:size-10 rounded-full  bg-slate-900 hover:bg-slate-950 hover:scale-110">
+				<span  class="text-slate-50 sm:-ml-1 -ml-1 group-hover:text-slate-500 cursor-pointer transition-all duration-150"></span>
+		</div>
+	   <div class="w-[min(20rem,90%)] h-44 bg-transparent flex flex-col justify-center items-center absolute z-30 top-10 right-4  md:top-auto md:bottom-20 md:right-10">
+					<span id="clock" class="font-potter text-5xl sm:text-7xl text-yellow-500 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)] text-shadow-black"></span>
+					<span id="date" class="font-potter text-3xl sm:text-4xl text-yellow-500 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)] text-shadow-black"></span></div>
+	   <div id="app-menu" class="bottom-0 p-2 absolute w-[70%] md:w-[40%] justify-items-center grid h-10 md:h-16 left-1/2 -translate-x-1/2 grid-cols-3 bg-slate-950 rounded-t-2xl  gap-2 items-center">
+				<div class="bg-transparent hover:bg-slate-800 hover:scale-110 transition-all duration-150 flex justify-center items-center md:p-2 mb-4 md:mb-auto rounded-full size-5 md:size-14 " id="cards-app">
+				    <img src="../assets/icons/cards.svg" class="brightness-100 invert">
+				</div>
+				<div class="bg-transparent hover:bg-slate-800 hover:scale-110 transition-all duration-150 flex justify-center items-center md:p-2 mb-4 md:mb-auto rounded-full size-5 md:size-14" id="gallery-btn">
+                    <img src="../assets/icons/image.svg" class="size-5 md:size-14 invert">
+				</div>
+				<div class="bg-transparent hover:bg-slate-800 hover:scale-110 transition-all duration-150 flex justify-center items-center md:p-2 mb-4 md:mb-auto rounded-full size-5 md:size-14" id="gallery-btn">
+                    <img src="../assets/icons/game.svg" class="size-5 md:size-14 invert">
+				</div>
+		</div>
+	</main>
+
+	 <div id="overlay" class="fixed inset-0  bg-black/80 z-40 invisible pointer-events-none [&.active]:visible
+[&.active]:pointer-events-auto"></div>
+
+		<img
+    src="../assets/icons/hedwing.png" id="hedwing"
+    alt="Decoración"
+    class="fixed z-[9999] w-32 md:w-44 h-auto object-contain
+           top-[calc(40%-14rem)] left-[60%]
+           opacity-0 invisible pointer-events-none scale-95
+           transition-all duration-300
+           [&.active]:opacity-100
+           [&.active]:visible
+           [&.active]:pointer-events-auto
+           [&.active]:scale-100"
+		/>
+		<div id="note-from-ren" class="
+    flex flex-col gap-3
+    w-[80vw] md:w-[50vw] h-96
+    fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+    z-50 p-4 md:p-5
+		
+    bg-[#c9a66b]
+    border-2 border-[#76502e]
+    rounded-sm
+    shadow-[0_15px_50px_#0009,inset_0_0_30px_#76502e88]
+		
+    opacity-0 invisible pointer-events-none scale-95
+    transition-all duration-300
+    [&.active]:opacity-100
+    [&.active]:visible
+    [&.active]:pointer-events-auto
+    [&.active]:scale-100
+		">
+		
+   
+    <div class="absolute inset-2 border border-[#79552f]/70 pointer-events-none"></div>
+		
+   
+    <div class="
+        relative z-10
+        w-full flex gap-3 items-center shrink-0 px-2 pb-3
+        border-b border-[#79552f]/60
+    ">
+        <img
+            src="../assets/icons/alek.jpg"
+            alt=""
+            class="size-7 md:size-10 rounded-full object-cover shrink-0 border border-[#79552f]"
+        >
+		
+        <span class="text-[#492d1c] text-[20px] md:text-2xl font-serif font-bold">
+            Justin Noah Méndez
+        </span>
+    </div>
+		
+    
+    <div class="
+        relative z-10
+        flex-1 min-h-0 w-full
+        px-3 md:px-5 py-3
+        overflow-y-auto rounded-sm
+		
+        bg-[radial-gradient(ellipse_at_20%_15%,#f4dfae_0%,transparent_50%),radial-gradient(ellipse_at_80%_85%,#a87942_0%,transparent_60%),#dfc18a]
+		
+        border border-[#92683e]/70
+        text-[#49321f]
+        leading-[1.85]
+        text-[9px] md:text-[15px]
+        font-serif
+        break-words
+		
+        selection:bg-[#956b3e]/40
+		
+        [&::-webkit-scrollbar]:w-1.5
+        [&::-webkit-scrollbar-track]:bg-transparent
+        [&::-webkit-scrollbar-thumb]:bg-[#79552c]/50
+        [&::-webkit-scrollbar-thumb]:rounded-full
+        
+    ">
+		
+        <div class="space-y-5 ">
+		
+            <p class="font-card text-[18px]">
+                Hola, amor de mi vida. Te quiero desear un feliz cumpleaños.
+            </p>
+		
+            <p class="font-card text-[18px]">
+                Espero que la estés pasando bien. Bueno, soy malo empezando esto y perdón si no soy bueno expresándome JAJAJA.
+            </p>
+		
+            <p class="font-card text-[18px]">
+                La razón de este espacio, de estas líneas de código escritas día a día, es difícil de explicar, puesto que no solo es una, son varias, pero la principal, el deseo profundamente legítimo/ilegítimo para hacerlo, es crear un refugio para ti, refugiarte en mi mundo, que es la informática, las computadoras, un mundo que yo puedo crear para ti, porque sé que este mundo no es bueno, es malo muchas veces, y por eso creé este mundo, para que cuando te canses del actual puedas descansar en este. Sé que no puedo y no podré cuidarte como lo quiero realmente, así que espero que este demuestre aunque sea el 1 % de lo que quiero proteger en ti.
+            </p>
+		
+            <p class="font-card text-[18px]">
+                Mi razón para todo esto, hay muchas, como dije, pero la principal: cuando me estaba hundiendo, cuando no tenía nada, cuando me sentía solo, cuando lo único que había en mi mundo era solo algo oscuro, con miedo. De repente apareció una luz, y esa luz eres tú, el sol que iluminó esta luna, que era diferente, tan amable, tan magnífica, tan todo. Simplemente eclipsaste lo que ya tenía dado por hecho, como que mis proyectos eran basura o que yo estaba mal. Tú cambiaste eso, y por eso RenOte incluso salió publicado, a pesar de mi ansiedad, por mi inseguridad.
+            </p>
+		
+            <p class="font-card text-[18px]">
+                Eres maravillosa, eres amable, eres fantástica, tan amable y dulce que... Todas esas personas que alguna vez te hicieron daño, o te usaron, o te dieron migajas... Son unos idiotas y no te supieron valorar, porque yo sé que eres igual de valiosa que la antimateria en el universo (eso significa universalmente demasiado AJAJAJ).
+            </p>
+		
+            <p class="font-card text-[18px]">
+                Bueno, espero que te guste este refugio, espero que pueda mantener cálido tu corazón y tu mente, incluso si no puedo estar contigo y eso.
+            </p>
+		
+            <p class="font-card text-[18px]">
+                Estoy orgulloso de ti, sonríe, vive y sigue siendo como eres, porque eso es la octava maravilla del mundo.
+            </p>
+		
+            <p class="font-card text-[18px]">
+                ILY
+            </p>
+		
+            <p class="break-all font-card text-[16px]">
+                Q2FzYXRlIGNvbm1pZ28sIHBvciBmYXZvcj8K
+            </p>
+		
+        </div>
+    </div>
+		</div>
+	
+		<div id="card-app" class="invisible pointer-events-none opacity-0 scale-95 translate-y-10 [&.active]:visible [&.active]:scale-100 [&.active]:pointer-events-auto [&.active]:opacity-100 [&.active]:translate-y-0 flex flex-col fixed inset-3 z-50 bg-black rounded-[2px] font-nerd border-[2px] border-[#D4AF37] transition-all duration-300">
+			    <button type="button" class="text-white  rounded-full size-6 md:size-8 bg-zinc-800 font-bold absolute top-3 right-3 text-center" id="close-card-app">x</button>
+				<h2 class="text-[15px] md:text-[30px] text-zinc-300 text-center mt-10 font-bold">El Pensadero</h2>
+				
+				<div id="cards-view" class="
+    grid grid-cols-4 gap-5 md:gap-15
+    place-items-center
+    flex-1 min-h-0 overflow-y-auto
+    bg-transparent rounded-2xl p-3
+				">
+    <div class="size-14 sm:size-40 md:size-32 bg-yellow-300/10 border border-yellow-300/60 shadow-lg shadow-yellow-300/20 hover:bg-yellow-300/20 hover:shadow-yellow-300/50 cursor-pointer flex justify-center items-center hover:scale-110 p-2 rounded-2xl transition-all duration-200" onclick="openCard('feliz')">
+        <img src="../assets/icons/ciervo.png" class="invert-100 md:size-32 size-10" alt="">
+    </div>
+				
+    <div class="size-14 sm:size-40 md:size-32 bg-blue-500/10 border border-blue-400/50 shadow-lg shadow-blue-400/20 hover:bg-blue-500/20 hover:shadow-blue-400/50 cursor-pointer flex justify-center items-center p-2 rounded-2xl hover:scale-110 duration-200" onclick="openCard('triste')">
+        <img src="../assets/icons/dementor.png" class="invert-100 md:size-32 size-10" alt="">
+    </div>
+				
+    <div class="size-14 sm:size-40 md:size-32 bg-red-500/10 border border-red-500/60 shadow-lg shadow-red-500/20 hover:bg-red-500/20 hover:shadow-red-500/50 cursor-pointer flex justify-center items-center p-2 rounded-2xl hover:scale-110 duration-200" onclick="openCard('enojo')">
+        <img src="../assets/icons/howler.png" class="md:size-32 size-10" alt="">
+    </div>
+				
+    <div class="size-14 sm:size-40 md:size-32 bg-violet-400/10 border border-violet-400/60 shadow-lg shadow-violet-400/20 hover:bg-violet-400/20 hover:shadow-violet-400/50 cursor-pointer flex justify-center items-center p-2 rounded-2xl hover:scale-110 duration-200" onclick="openCard('miedo')">
+        <img src="../assets/icons/ridikulus.png" alt="">
+    </div>
+				</div>
+		
+				<div id="message-view" class="hidden justify-center relative items-center flex-1 min-h-0 overflow-y-auto bg-transparent rounded-2xl p-10">
+		
+    <button
+        type="button"
+        id="back-card-view"
+        class="absolute top-4 left-4 size-9 flex items-center justify-center rounded-full bg-zinc-800/80 text-zinc-200 hover:bg-zinc-700 hover:text-white transition-all duration-200">
+        
+    </button>
+		
+    <span class="text-white text-[16px] font-nerd text-left" id="frase"></span>
+    
+				</div>
+			</div>
+
+	
+	<div id="gallery-app" class="invisible pointer-events-none opacity-0 scale-95 translate-y-10 [&.active]:visible [&.active]:scale-100 [&.active]:pointer-events-auto [&.active]:opacity-100 [&.active]:translate-y-0 flex flex-col fixed inset-3 z-50 bg-black rounded-3xl font-nerd border-[1px] border-white transition-all duration-300">
+	
+    
+    <button type="button" class="text-white rounded-full size-6 md:size-8 bg-zinc-800 font-bold absolute top-3 right-3 z-20" id="close-gallery">
+        x
+    </button>
+	
+    <h2 class="text-[15px] md:text-[30px] text-zinc-300 text-center mt-10 font-bold">
+        Gallery
+    </h2>
+	
+    <!-- Carousel -->
+    <div class="flex flex-col flex-1 min-h-0 justify-center items-center p-4 gap-5">
+	
+        <!-- Imagen -->
+        <div class="relative flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden rounded-2xl bg-zinc-900">
+	
+            <div id="gallery-track" class="flex h-full w-full transition-transform duration-300 ease-in-out">
+	
+                <div class="min-w-full h-full flex items-center justify-center p-3">
+                    <img src="../assets/images/image1.jpg" class="max-w-full max-h-full object-contain rounded-xl" alt="Imagen 1">
+                </div>
+	
+                <div class="min-w-full h-full flex items-center justify-center p-3">
+                    <img src="../assets/images/image2.jpg" class="max-w-full max-h-full object-contain rounded-xl" alt="Imagen 2">
+                </div>
+	
+                <div class="min-w-full h-full flex items-center justify-center p-3">
+                    <img src="../assets/images/image3.jpg" class="max-w-full max-h-full object-contain rounded-xl" alt="Imagen 3">
+                </div>
+	
+            </div>
+	
+        </div>
+	
+        <!-- Controles -->
+        <div class="flex items-center justify-center gap-6">
+	
+            <button id="gallery-prev" class="size-9 rounded-full bg-zinc-800 text-white hover:bg-zinc-700 transition-all">
+                &#10094;
+            </button>
+	
+            <span id="gallery-counter" class="text-zinc-300 text-sm">
+                1 / 3
+            </span>
+	
+            <button id="gallery-next" class="size-9 rounded-full bg-zinc-800 text-white hover:bg-zinc-700 transition-all">
+                &#10095;
+            </button>
+	
+        </div>
+	
+    </div>
+	</div>
+
+
+	<script src="../js/main.js"></script>
+</body>
+</html>

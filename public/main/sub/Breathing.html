@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Breathing</title>
+	<link rel="stylesheet" href="../../output.css">
+
+	<style>
+		body {
+			background-color: #BE9678;
+			background-attachment: fixed;
+		}
+
+		@keyframes breathPulse {
+			0%, 100% { transform: scale(1); }
+			50%      { transform: scale(1.08); }
+		}
+		#breath-image.playing { animation: breathPulse 4s ease-in-out infinite; }
+
+		#start-btn-breath {
+			transition: max-width .3s ease, padding .3s ease, background .2s ease, transform .15s ease;
+		}
+		#start-btn-breath.playing {
+			max-width: 52px;
+			padding: 0;
+			background: #A87959;
+		}
+
+		#restart-btn-breath:not(.hidden) { display: flex; }
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after {
+				animation-duration: .01ms !important;
+				transition-duration: .01ms !important;
+			}
+		}
+	</style>
+</head>
+
+<body id="body-breathing" class="min-h-dvh font-nerd text-[#4A3426]">
+
+	<button type="button" id="back-btn"
+		aria-label="Volver"
+		onclick="location.href='../Relax.html'"
+		class="fixed top-4 left-4 md:top-6 md:left-6 z-50 size-11 md:size-12 rounded-full flex items-center justify-center bg-[#F2E0C9] border border-[#E7D0B3] text-[#79573E] shadow-lg cursor-pointer hover:bg-[#EBD3B6] hover:-translate-x-0.5 transition-all">
+		<svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M15 18l-6-6 6-6"/>
+		</svg>
+	</button>
+
+	<div class="fixed top-4 right-4 md:top-6 md:right-6 z-50">
+		<div id="select-breath"
+			class="group w-48 md:w-56 h-11 md:h-12 px-4 flex justify-between items-center gap-3 cursor-pointer rounded-xl bg-[#F2E0C9] border border-[#E7D0B3] shadow-lg hover:bg-[#EBD3B6] transition-all">
+			<span id="actual-breath-select" class="min-w-0 truncate text-xs md:text-sm font-bold text-[#4A3426]"></span>
+			<span class="text-xs text-[#79573E] transition-transform duration-200 group-hover:rotate-180">▾</span>
+		</div>
+
+		<div id="options-breath"
+			class="absolute right-0 top-full mt-2 w-48 md:w-56 bg-[#FFF6EA] border border-[#E7D0B3] rounded-xl p-1 flex flex-col overflow-hidden opacity-0 invisible pointer-events-none [&.active]:opacity-100 [&.active]:visible [&.active]:pointer-events-auto transition-all duration-200 shadow-2xl z-50">
+
+			<div class="breath-option px-3 py-2.5 rounded-lg text-xs md:text-sm font-semibold text-[#4A3426] cursor-pointer hover:bg-[#F2E0C9] transition-colors"
+				data-value="diafragmatica"
+				onclick="changeBreath('Respiración diafragmática')">Respiración diafragmática</div>
+
+			<div class="breath-option px-3 py-2.5 rounded-lg text-xs md:text-sm font-semibold text-[#4A3426] cursor-pointer hover:bg-[#F2E0C9] transition-colors"
+				data-value="cuadrada"
+				onclick="changeBreath('Respiración cuadrada')">Cuadrada</div>
+
+			<div class="breath-option px-3 py-2.5 rounded-lg text-xs md:text-sm font-semibold text-[#4A3426] cursor-pointer hover:bg-[#F2E0C9] transition-colors"
+				data-value="lenta"
+				onclick="changeBreath('Respiración lenta')">Respiración lenta</div>
+
+			<div class="breath-option px-3 py-2.5 rounded-lg text-xs md:text-sm font-semibold text-[#4A3426] cursor-pointer hover:bg-[#F2E0C9] transition-colors"
+				data-value="suspiro"
+				onclick="changeBreath('Suspiro cíclico')">Suspiro cíclico</div>
+
+		</div>
+	</div>
+
+	<main class="min-h-dvh flex items-center justify-center px-5 pt-24 pb-8">
+		<div class="w-full max-w-lg bg-[#FFF6EA] rounded-[28px] border border-white/70 shadow-2xl p-6 md:p-8 flex flex-col gap-6">
+
+			<div class="text-center">
+				<span id="name-breath" class="block text-[18px] md:text-[24px] font-extrabold text-[#352419] tracking-tight"></span>
+				<span id="name-desc" class="block mt-2 text-[10px] md:text-[14px] text-[#8D6C52] leading-relaxed"></span>
+			</div>
+
+			<div class="mx-auto self-center relative flex items-center justify-center size-36 md:size-40 rounded-full
+				
+				">
+			
+				<img id="breath-image" src="../../assets/breaths/diap.jpg" alt=""
+					class="relative z-10 w-24 h-24 md:w-28 md:h-28 object-contain
+						[filter:sepia(1)_saturate(2.5)_brightness(0.75)_contrast(1.1)]
+						drop-shadow-lg">
+			</div>
+			
+			<div class="text-center">
+				<span id="fase-name" class="block text-2xl font-extrabold text-[#352419] tracking-tight"></span>
+				<span id="fase-seg" class="block mt-1 text-xs font-bold tracking-[0.16em] text-[#8D6C52] tabular-nums"></span>
+			</div>
+			<div class="w-full h-1.5 bg-[#EBD8BF] rounded-full overflow-hidden">
+				<div id="progress-breath" class="h-full w-0 bg-gradient-to-r from-[#C89268] to-[#A87959] rounded-full"></div>
+			</div>
+
+			<div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#F2E0C9] border border-[#E7D0B3] rounded-xl">
+				<label for="ciclos-select" class="text-[11px] font-extrabold uppercase tracking-wider text-[#79573E]">Ciclos</label>
+				<div class="relative flex items-center">
+					<select id="ciclos-select"
+						class="appearance-none h-8 pl-3 pr-8 rounded-lg bg-[#FFF6EA] border border-[#E0C6A6] text-[#4A3426] text-xs font-bold cursor-pointer outline-none focus:border-[#A87959]">
+						<option value="1">1</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+						<option value="5" selected>5</option>
+						<option value="6">6</option>
+						<option value="7">7</option>
+						<option value="8">8</option>
+						<option value="9">9</option>
+						<option value="10">10</option>
+					</select>
+					<span class="absolute right-3 pointer-events-none text-[11px] text-[#79573E]">▾</span>
+				</div>
+			</div>
+
+			<div class="flex items-center justify-center gap-3 min-h-[52px]">
+				<button type="button" id="start-btn-breath" onclick="startBreath()"
+					class="flex-1 max-w-[260px] h-[52px] rounded-full bg-[#79573E] text-[#FFF6EA] flex items-center justify-center cursor-pointer hover:bg-[#63452f] active:scale-95 shadow-lg">
+					<span id="text-start" class="text-[15px] font-extrabold tracking-wide whitespace-nowrap">Empezar</span>
+				</button>
+				<button type="button" id="restart-btn-breath" onclick="restartBreath()"
+					class="hidden size-[52px] rounded-full bg-[#F2E0C9] border border-[#E7D0B3] text-[#79573E] cursor-pointer items-center justify-center hover:bg-[#EBD3B6] hover:-rotate-[25deg] transition-transform"
+					aria-label="Reiniciar respiración" title="Reiniciar">
+					<span class="text-2xl font-extrabold">↻</span>
+				</button>
+			</div>
+
+		</div>
+	</main>
+
+	<script src="../../js/main.js" defer></script>
+</body>
+</html>

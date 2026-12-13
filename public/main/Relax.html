@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relax</title>
+    <link rel="stylesheet" href="../output.css">
+    <script src="../js/menu.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/player.js" defer></script>
+</head>
+
+<body class="bg-zinc-800 font-nerd overflow-hidden">
+
+    <nav-menu class="fixed inset-y-0 left-0 w-[15%] z-40"></nav-menu>
+
+
+
+    <header class="
+        fixed top-0 right-0
+        w-[85%] h-8 md:h-20
+        bg-zinc-800 z-10
+        flex flex-col gap-0.5
+    ">
+        <h1 class="text-white text-center md:text-2xl text-[12px]">
+            Herramientas de relajación
+        </h1>
+
+        <p class="text-zinc-400 md:text-[12px] text-[7px] p-3">
+            Puedes escoger cada herramienta personalizada para ti según cómo te sientas y tus necesidades. Esto es una parte personalizada de ti con mi lógica.
+            Advertencia: Ninguna herramienta a continuación reemplaza tratamiento psicológico, es solamente herramientas de lo que he investigado para poder ayudarte.
+        </p>
+    </header>
+
+
+    <main class="
+        bg-zinc-900
+        fixed top-28 bottom-0 right-0
+        w-[85%]
+        flex flex-col
+        p-2.5 md:p-6 gap-3
+        items-center
+        overflow-y-auto overflow-x-hidden
+
+        [&::-webkit-scrollbar]:w-1
+        [&::-webkit-scrollbar-track]:bg-transparent
+        [&::-webkit-scrollbar-thumb]:bg-zinc-700
+        [&::-webkit-scrollbar-thumb]:rounded-full
+        hover:[&::-webkit-scrollbar-thumb]:bg-indigo-500/60
+    ">
+
+        <div class="flex p-2 relative items-center w-full hover:scale-105 h-14 md:h-24 shrink-0 bg-zinc-700 rounded-2xl transition-all duration-150 gap-3">
+            <img src="../assets/icons/rabbit.svg" class="invert brightness-105 size-10 md:size-16">
+            <div class="flex flex-col">
+                <span class="text-zinc-200 text-[10px] md:text-[16px]">Conejito de la distancia</span>
+                <span class="text-zinc-400 text-[7px] md:text-[13px]">Usame cuando sientas que la gente se aleja sin motivo alguno. Yo estare aqui, cerca, sin mentiras OuO.</span>
+                
+            </div>
+            <a href="sub/Bunny.html" class="absolute w-full h-full z-10"></a>
+        </div>
+        <div class="flex p-2 items-center w-full relative hover:scale-105 h-14 md:h-24 shrink-0 bg-zinc-700 rounded-2xl transition-all duration-150 gap-3">
+            <img src="../assets/icons/calm.svg" class="invert brightness-105 size-10 md:size-16">
+            <div class="flex flex-col">
+                <span class="text-zinc-200 text-[10px] md:text-[16px]">Regulacion del alma</span>
+                <span class="text-zinc-400 text-[7px] md:text-[13px]">Usame cuando sientas que tu corazoncito aprieta, o cuando te sientas con estres o falta de aire.</span>
+                
+            </div>
+            <a href="sub/Breathing.html" class="absolute w-full h-full z-10"></a>
+        </div>
+
+    </main>
+
+    <music-player></music-player>
+
+    <div id="open-playmusic" class="
+        z-40 group fixed flex cursor-pointer
+        justify-center items-center
+        right-2 md:right-5 bottom-2
+        size-7 md:size-10 rounded-full
+        bg-slate-900 hover:bg-slate-950 hover:scale-110
+        shadow-[0_10px_40px_rgba(45,212,191,0.88)]
+    ">
+        <span class="text-slate-50 -ml-1 group-hover:text-slate-500 transition-all duration-150">
+            
+        </span>
+    </div>
+
+</body>
+</html>

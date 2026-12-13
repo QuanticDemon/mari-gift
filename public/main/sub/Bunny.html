@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Puchi Peluson</title>
+	<link rel="stylesheet" href="../../output.css">
+</head>
+<body class="bg-[url('../../assets/pl/interior.png')] bg-cover  font-nerd">
+    <div class="min-h-screen w-full bg-black/40 absolute"></div>
+    <main class="min-h-screen flex flex-col relative">
+        <button type="button" id="back-btn" aria-label="Volver" onclick="location.href='../Relax.html'"
+				class="absolute left-4 md:left-12 top-4 md:top-8 size-11 md:size-12 rounded-full flex items-center justify-center text-white hover:scale-110 hover:-rotate-90 transition-all duration-150 cursor-pointer bg-[#302044] ">
+				<svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M15 18l-6-6 6-6"/>
+				</svg>
+		</button>
+        <img id="puchi" src="../../assets/pl/pelushite.png" alt="puch peluson" class="w-40 md:w-56 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-pointer select-none drop-shadow-[0_10px_8px_rgba(0,0,0,0.5)]">
+        <div id="dialogo" class="hidden fixed w-[80%] h-32 rounded-2xl p-3 border-2 border-[#6D28D9] bg-black/75 z-10 bottom-7 left-1/2 -translate-x-1/2">
+            <p id="dialogo-texto" class="text-white text-[15px] md:text-[20px] min-h-[3rem]"></p>
+            <button id="quitDialog" type="button" class="text-white/80 bg-[#6D28D9] size-6 md:size-10 rounded-full absolute right-5 bottom-5">x</button>
+            
+        </div>
+        <div id="art" class=" flex gap-2 flex-col justify-center items-center fixed w-[50%] md:w-[30%] h-[80%] p-4 rounded-3xl bg-[#6D28D9] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 invisible [&.active]:visible">
+            <div id="draw" class="relative w-full flex-1 min-h-0 bg-amber-50 rounded-2xl overflow-hidden">
+            
+                
+                <img
+                    src=""
+                    id="draw-img"
+                    class="absolute inset-0 w-full h-full object-contain object-center rounded-2xl"
+                    alt=""
+                >
+            
+                
+                <div id="draw-board" class="absolute inset-0 z-10 cursor-crosshair"></div>
+            
+                
+                <div id="bunny-add" class="invisible absolute inset-0 z-30 w-full h-full flex justify-center items-center bg-amber-50">
+                    <img src="../../assets/pl/artBunny.png" class="animate-bounce size-14" alt="">
+                    <span class="animate-pulse text-[20px] font-semibold tracking-[0.15em] text-[#606F49]">
+                        DRAWING...
+                    </span>
+                </div>
+            
+            </div>
+            <div id="menu-draw" class="w-full shrink-0 justify-center items-center  h-28 bg-amber-100 rounded-2xl flex flex-row gap-4">
+                <img id="pelushi-draw" src="../../assets/icons/draw.svg" class="size-16 p-1 hover:bg-black/30 rounded-full transition-all duration-150"  alt="">
+                <img id="paint" src="../../assets/icons/brush.svg" class="size-16 p-1 hover:bg-black/30 rounded-full transition-all duration-150"  alt="">
+                <img id="download-draw" src="../../assets/icons/download.svg" class="size-16 p-1 hover:bg-black/30 rounded-full transition-all duration-150" alt="">
+            </div>
+
+            <div id="menu-paint" class="flex items-center p-3 flex-col gap-5 absolute w-16 h-72 rounded-full bg-purple-900 -right-16 top-0">
+                <div class="size-8 rounded-full border-[2px] border-cyan-500" id="color-pincel-btn">
+                    
+                </div>
+
+                <div class="size-8 bg-transparent [&.active]:bg-purple-400" id="delete-draw">
+                    <img src="../../assets/icons/trash.svg" alt="">
+                </div>
+
+                <div id="size-brush-parent" class="size-[30px] flex justify-center items-center cursor-pointer">
+                    <div id="size-brush" class="rounded-full bg-black "></div>
+                </div>
+                
+                
+
+                <input type="color" id="brush-color" value="#000000" class="hidden">
+            </div>
+        </div>
+       
+        <div class="absolute bottom-10 left-1/2  -translate-x-1/2 flex gap-1">
+            <button type="button" id="draw-btn" aria-label="Pintar" 
+				class=" size-14 md:size-16 rounded-full flex items-center justify-center text-[#4a3426] hover:bg-zinc-900 bg-black hover:shadow-2xl  hover:shadow-purple-500 transition-all duration-150 cursor-pointer">
+				<img src="../../assets/icons/paint.svg" class="brightness-100 invert">
+			</button>
+			<button type="button" id="sing-btn" aria-label="Pintar" 
+			    class="size-14 md:size-16 rounded-full flex items-center justify-center text-[#4a3426] hover:bg-zinc-900 bg-black transition-all duration-150 cursor-pointer hover:shadow-2xl  hover:shadow-purple-500">
+            <img src="../../assets/icons/music.svg" class="brightness-100 invert">
+            </button>
+            <button type="button" id="love-btn" aria-label="Sleep" 
+			    class="size-14 md:size-16 rounded-full flex items-center justify-center text-[#4a3426] hover:bg-zinc-900 bg-black transition-all duration-150 cursor-pointer hover:shadow-2xl  hover:shadow-purple-500">
+                     <img src="../../assets/icons/love.svg" class="brightness-100 invert">
+            </button>
+        </div>
+        
+        
+    </main>
+
+    <div id="sing-letter-popup" class="invisible [&.active]:visible [&.active]:opacity-100
+        [&.active]:pointer-events-auto [&.active]:scale-100 absolute opacity-0 pointer-events-none scale-50 transition-all duration-200 z-30 w-[80%] md:w-[50%] p-3 h-60 bg-zinc-900 rounded-3xl left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-2">
+        <textarea id="text-sing" class="resize-none focus:outline-none bg-zinc-800 w-full flex-1 rounded-2xl p-2 text-[10px] text-white"></textarea>
+        <button id="sing-now" type="button" class="self-end px-4 py-2 rounded-full bg-[#6D28D9] text-white/80 hover:bg-[#6D28D9] hover:brightness-110 transition-all duration-150 cursor-pointer">
+            Cantar
+        </button>
+    </div>
+    <div id="calm" class="invisible [&.active]:visible [&.active]:opacity-100
+        [&.active]:pointer-events-auto [&.active]:scale-100 absolute opacity-0 pointer-events-none scale-50 transition-all duration-200 z-30 w-full h-full p-3  bg-slate-950 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-2 justify-center items-center">
+         <span class="text-4xl text-slate-400 ">Calma</span>
+         <span class="text-2xl text-slate-400 ">Solo estamos tu y yo en este lugar, descansemos juntos...</span>
+
+         <button id="stop-calm" type="button" class="w-30 text-slate-400 hover:bg-slate-400 transition-all duration-150 hover:text-slate-950 h-10 rounded-full bg-transparent border-[1.5px] border-slate-400">
+             Stop
+         </button>
+         <img src="../../assets/icons/rab1.svg" class="invert-75 w-16 h-24 absolute left-14 top-24">
+         <img src="../../assets/icons/rab2.svg" class="invert-75 w-16 h-24 absolute right-14 bottom-24">
+         
+    </div>
+    <audio id="background-music-marrymemaria"></audio>
+    <div id="overlay" class="fixed inset-0  bg-black/80 z-20 invisible pointer-events-none [&.active]:visible
+  [&.active]:pointer-events-auto"></div>
+    <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+    const cx = new (window.AudioContext || window.webkitAudioContext)();
+    let timer;
+    let tos = [];
+    let voz = null;
+    let dicEN = null;
+    let cargandoDic = null;
+    
+    const IDIOMA = "auto";
+    const VOL = 1.4;
+    const base = 55;
+    const scale = [0, 2, 4, 7, 9, 12, 14, 16];
+    const TIMBRE = 1.8;
+    const VEL = 1;
+    const VIB = 18;
+    const VOCALES = "aeiouIAU@";
+    const DEBILES = "iu";
+    
+    const ONS_ES = new Set(["p,l", "b,l", "f,l", "k,l", "g,l", "p,r", "b,r", "f,r", "k,r", "g,r", "t,r", "d,r"]);
+    const ONS_EN = new Set([
+      "p,l", "b,l", "f,l", "k,l", "g,l", "s,l", "p,R", "b,R", "f,R", "k,R", "g,R", "t,R", "d,R",
+      "th,R", "sh,R", "s,p", "s,t", "s,k", "s,m", "s,n", "s,w", "k,w", "t,w", "d,w",
+      "s,p,l", "s,p,R", "s,t,R", "s,k,R", "s,k,w", "s,k,l"
+    ]);
+    
+    const FORM = {
+      a: [730, 1090, 2440],
+      e: [530, 1840, 2480],
+      i: [270, 2290, 3010],
+      o: [570, 840, 2410],
+      u: [300, 870, 2240],
+      I: [390, 1990, 2550],
+      A: [660, 1720, 2410],
+      U: [440, 1020, 2240],
+      "@": [550, 1400, 2500]
+    };
+    
+    const CONS = {
+      m: { f: [250, 1100, 2200], v: 0.45, d: 0.07 },
+      n: { f: [250, 1500, 2400], v: 0.45, d: 0.07 },
+      "ñ": { f: [250, 2000, 2700], v: 0.45, d: 0.08 },
+      l: { f: [360, 1300, 2700], v: 0.7, d: 0.06 },
+      r: { f: [400, 1300, 2000], v: 0.2, d: 0.03 },
+      rr: { f: [400, 1300, 2000], trill: true },
+      y: { f: [270, 2290, 3010], v: 0.7, d: 0.06 },
+      s: { n: 0.5, nf: 6500, nq: 1, d: 0.09 },
+      f: { n: 0.25, nf: 4000, nq: 0.6, d: 0.08 },
+      j: { n: 0.45, nf: 2800, nq: 1, d: 0.09 },
+      ch: { n: 0.55, nf: 4200, nq: 1, d: 0.1, burst: true },
+      p: { n: 0.5, nf: 1000, nq: 0.8, d: 0.05, burst: true },
+      t: { n: 0.5, nf: 4500, nq: 1, d: 0.045, burst: true },
+      k: { n: 0.5, nf: 2000, nq: 1, d: 0.05, burst: true },
+      b: { f: [200, 1000, 2200], v: 0.4, n: 0.2, nf: 1000, nq: 0.8, d: 0.05, burst: true },
+      d: { f: [200, 1700, 2600], v: 0.4, n: 0.2, nf: 4500, nq: 1, d: 0.045, burst: true },
+      g: { f: [200, 1400, 2200], v: 0.4, n: 0.2, nf: 2000, nq: 1, d: 0.05, burst: true },
+      R: { f: [350, 1250, 1600], v: 0.65, d: 0.06 },
+      w: { f: [300, 870, 2240], v: 0.7, d: 0.06 },
+      h: { n: 0.2, nf: 1500, nq: 0.5, d: 0.06 },
+      v: { f: [250, 1200, 2400], v: 0.35, n: 0.2, nf: 4000, nq: 0.6, d: 0.07 },
+      z: { f: [250, 1500, 2400], v: 0.35, n: 0.4, nf: 6500, nq: 1, d: 0.08 },
+      th: { n: 0.2, nf: 5500, nq: 0.5, d: 0.08 },
+      dh: { f: [250, 1500, 2400], v: 0.35, n: 0.15, nf: 5000, nq: 0.5, d: 0.06 },
+      sh: { n: 0.5, nf: 3000, nq: 1.2, d: 0.1 },
+      zh: { f: [250, 1700, 2400], v: 0.35, n: 0.35, nf: 3000, nq: 1.2, d: 0.08 },
+      ng: { f: [250, 1900, 2500], v: 0.45, d: 0.07 },
+      dj: { f: [200, 1700, 2600], v: 0.35, n: 0.45, nf: 3500, nq: 1, d: 0.09, burst: true }
+    };
+    
+    const ARPA = {
+      aa: ["a"], ae: ["A"], ah: ["@"], ao: ["o"], aw: ["a", "u"], ax: ["@"], ay: ["a", "i"],
+      eh: ["e"], er: ["@", "R"], ey: ["e", "i"], ih: ["I"], iy: ["i"], ow: ["o", "u"], oy: ["o", "i"],
+      uh: ["U"], uw: ["u"],
+      b: ["b"], ch: ["ch"], d: ["d"], dh: ["dh"], f: ["f"], g: ["g"], hh: ["h"], jh: ["dj"], k: ["k"],
+      l: ["l"], m: ["m"], n: ["n"], ng: ["ng"], p: ["p"], r: ["R"], s: ["s"], sh: ["sh"], t: ["t"],
+      th: ["th"], v: ["v"], w: ["w"], y: ["y"], z: ["z"], zh: ["zh"]
+    };
+    
+    const PALABRAS_EN = /\b(the|and|you|is|are|to|of|in|it|that|for|with|not|this|have|i|my|me|we|be|your|what|do|can|will|just|so|but|yes|hello|hi|love)\b/gi;
+    const PALABRAS_ES = /\b(el|la|los|las|de|que|y|en|un|una|es|por|con|para|mi|tu|te|yo|se|lo|como|pero|mas|hola|estoy|eres|soy|muy|si)\b/gi;
+    
+    const ruidoBuf = (() => {
+      const b = cx.createBuffer(1, Math.floor(cx.sampleRate * 0.5), cx.sampleRate);
+      const d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      return b;
+    })();
+    
+    function blapblap() {
+      const osc = cx.createOscillator();
+      const gain = cx.createGain();
+      osc.type = "square";
+      osc.frequency.value = 500 + Math.random() * 150;
+      gain.gain.setValueAtTime(0.08, cx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, cx.currentTime + 0.06);
+      osc.connect(gain).connect(cx.destination);
+      osc.start();
+      osc.stop(cx.currentTime + 0.06);
+    }
+    
+    function normalizar(s) {
+      return s
+        .toLowerCase()
+        .replace(/ü/g, "w")
+        .normalize("NFD")
+        .replace(/[\u0300-\u0302\u0304-\u036f]/g, "")
+        .normalize("NFC");
+    }
+    
+    function detectarIdioma(msg) {
+      if (/[áéíóúñ¿¡ü]/i.test(msg)) return "es";
+      const en = (msg.match(PALABRAS_EN) || []).length;
+      const es = (msg.match(PALABRAS_ES) || []).length;
+      return en > es ? "en" : "es";
+    }
+    
+    function cargarDic() {
+      if (cargandoDic) return cargandoDic;
+      cargandoDic = fetch("https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict")
+        .then(r => r.text())
+        .then(txt => {
+          const d = new Map();
+          txt.split("\n").forEach(l => {
+            const p = l.trim().split(/\s+/);
+            if (p.length < 2) return;
+            const w = p[0].replace(/\(\d+\)$/, "");
+            if (!d.has(w)) d.set(w, p.slice(1));
+          });
+          dicEN = d;
+        })
+        .catch(e => {
+          console.error("No se pudo cargar el diccionario", e);
+          dicEN = new Map();
+          cargandoDic = null;
+        });
+      return cargandoDic;
+    }
+    
+    function fonemas(w) {
+      const o = [];
+      for (let i = 0; i < w.length; i++) {
+        const c = w[i];
+        const n = w[i + 1] || "";
+        if (VOCALES.includes(c)) o.push(c);
+        else if (c === "w") o.push("u");
+        else if (c === "h") continue;
+        else if (c === "c" && n === "h") { o.push("ch"); i++; }
+        else if (c === "c") o.push(/[ei]/.test(n) ? "s" : "k");
+        else if (c === "q") { o.push("k"); if (n === "u") i++; }
+        else if (c === "g") {
+          if (/[ei]/.test(n)) o.push("j");
+          else {
+            o.push("g");
+            if (n === "u" && /[ei]/.test(w[i + 2] || "")) i++;
+          }
+        }
+        else if (c === "l" && n === "l") { o.push("y"); i++; }
+        else if (c === "r") {
+          if (n === "r") { o.push("rr"); i++; }
+          else if (i === 0 || /[nls]/.test(w[i - 1])) o.push("rr");
+          else o.push("r");
+        }
+        else if (c === "y") {
+          if (i === w.length - 1 || !VOCALES.includes(n)) o.push("i");
+          else o.push("y");
+        }
+        else if (c === "z" || c === "s") o.push("s");
+        else if (c === "v") o.push("b");
+        else if (c === "x") o.push("k", "s");
+        else if (CONS[c]) o.push(c);
+      }
+      return o;
+    }
+    
+    function fonemasEN(w) {
+      const k = w.replace(/^'+|'+$/g, "");
+      const e = dicEN && dicEN.get(k);
+      if (!e) return fonemas(normalizar(k));
+      return e.flatMap(p => ARPA[p.replace(/\d/g, "").toLowerCase()] || []);
+    }
+    
+    function silabas(ph, ONS) {
+      const esV = p => VOCALES.includes(p);
+      const nuc = [];
+      let i = 0;
+      while (i < ph.length) {
+        if (esV(ph[i])) {
+          let j = i + 1;
+          while (j < ph.length && esV(ph[j]) && (DEBILES.includes(ph[j]) || DEBILES.includes(ph[j - 1]))) j++;
+          nuc.push({ ini: i, fin: j });
+          i = j;
+        } else i++;
+      }
+      if (!nuc.length) return [{ on: ph, nu: [], co: [] }];
+      const sil = nuc.map(n => ({ on: [], nu: ph.slice(n.ini, n.fin), co: [] }));
+      sil[0].on = ph.slice(0, nuc[0].ini);
+      sil[sil.length - 1].co = ph.slice(nuc[nuc.length - 1].fin);
+      for (let k = 0; k < nuc.length - 1; k++) {
+        const cl = ph.slice(nuc[k].fin, nuc[k + 1].ini);
+        let on = 0;
+        if (cl.length) {
+          on = 1;
+          if (cl.length >= 3 && ONS.has(cl.slice(-3).join(","))) on = 3;
+          else if (cl.length >= 2 && ONS.has(cl.slice(-2).join(","))) on = 2;
+        }
+        sil[k].co = cl.slice(0, cl.length - on);
+        sil[k + 1].on = cl.slice(cl.length - on);
+      }
+      return sil;
+    }
+    
+    function analizar(msg, lang) {
+      const en = lang === "en";
+      const ONS = en ? ONS_EN : ONS_ES;
+      const items = [];
+      const re = en ? /[\p{L}'’]+|[^\p{L}'’]+/gu : /\p{L}+|[^\p{L}]+/gu;
+      let m;
+      while ((m = re.exec(msg))) {
+        const fin = m.index + m[0].length;
+        if (/\p{L}/u.test(m[0])) {
+          const ph = en ? fonemasEN(m[0].toLowerCase().replace(/’/g, "'")) : fonemas(normalizar(m[0]));
+          const sil = silabas(ph, ONS);
+          sil.forEach((s, k) => {
+            s.fin = m.index + Math.round(m[0].length * (k + 1) / sil.length);
+            items.push(s);
+          });
+        } else {
+          const ant = items[items.length - 1];
+          let p = 0.02;
+          if (/[.!?]/.test(m[0])) p = 0.3;
+          else if (/[,;:]/.test(m[0])) p = 0.14;
+          else if (/\n/.test(m[0])) p = 0.2;
+          if (ant && ant.pausa === undefined) {
+            if (/[.!?]/.test(m[0])) ant.cierre = /\?/.test(m[0]) ? "?" : ".";
+            else if (/[,;:]/.test(m[0])) ant.cierre = ",";
+          }
+          items.push({ pausa: p, fin });
+        }
+      }
+      return items;
+    }
+    
+    function crearVoz() {
+      const osc = cx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.value = 220;
+    
+      const lfo = cx.createOscillator();
+      lfo.frequency.value = 5.5;
+      const lfoGain = cx.createGain();
+      lfoGain.gain.value = VIB;
+      lfo.connect(lfoGain).connect(osc.detune);
+    
+      const vg = cx.createGain();
+      vg.gain.value = 0;
+      osc.connect(vg);
+    
+      const master = cx.createGain();
+      master.gain.value = VOL;
+      const comp = cx.createDynamicsCompressor();
+      master.connect(comp).connect(cx.destination);
+    
+      const filtros = [8, 10, 12].map((q, i) => {
+        const f = cx.createBiquadFilter();
+        f.type = "bandpass";
+        f.Q.value = q;
+        f.frequency.value = 500;
+        const g = cx.createGain();
+        g.gain.value = [1, 0.7, 0.5][i];
+        vg.connect(f).connect(g).connect(master);
+        return f;
+      });
+    
+      const ruido = cx.createBufferSource();
+      ruido.buffer = ruidoBuf;
+      ruido.loop = true;
+      const nf = cx.createBiquadFilter();
+      nf.type = "bandpass";
+      nf.frequency.value = 3000;
+      const ng = cx.createGain();
+      ng.gain.value = 0;
+      ruido.connect(nf).connect(ng).connect(master);
+    
+      osc.start();
+      lfo.start();
+      ruido.start();
+      return { osc, lfo, ruido, vg, ng, nf, filtros, master };
+    }
+    
+    function fonema(v, ph, t, k) {
+      const c = CONS[ph];
+      if (!c) return t;
+      if (c.f) c.f.forEach((f, i) => v.filtros[i].frequency.setTargetAtTime(f * TIMBRE, t, 0.01));
+      if (c.trill) {
+        for (let i = 0; i < 3; i++) {
+          v.vg.gain.setTargetAtTime(0.5, t + i * 0.04 * k, 0.004);
+          v.vg.gain.setTargetAtTime(0.05, t + (i * 0.04 + 0.02) * k, 0.004);
+        }
+        v.ng.gain.setTargetAtTime(0, t, 0.01);
+        return t + 0.12 * k;
+      }
+      const d = c.d * k;
+      v.vg.gain.setTargetAtTime(c.v || 0, t, 0.008);
+      if (c.burst) {
+        const cierre = d * 0.55;
+        v.ng.gain.setTargetAtTime(0, t, 0.005);
+        v.nf.frequency.setValueAtTime(c.nf, t + cierre);
+        v.nf.Q.setValueAtTime(c.nq, t + cierre);
+        v.ng.gain.setTargetAtTime(c.n, t + cierre, 0.004);
+        v.ng.gain.setTargetAtTime(0, t + d, 0.015);
+      } else if (c.n) {
+        v.nf.frequency.setValueAtTime(c.nf, t);
+        v.nf.Q.setValueAtTime(c.nq, t);
+        v.ng.gain.setTargetAtTime(c.n, t, 0.012);
+        v.ng.gain.setTargetAtTime(0, t + d, 0.015);
+      } else {
+        v.ng.gain.setTargetAtTime(0, t, 0.01);
+      }
+      return t + d;
+    }
+    
+    function vocales(v, nu, t, dur) {
+      if (!nu.length) return t;
+      const w = nu.map(p => (nu.length > 1 && DEBILES.includes(p) ? 1 : 2));
+      const s = w.reduce((a, b) => a + b, 0);
+      const nivel = 0.85 + Math.random() * 0.15;
+      let u = t;
+      nu.forEach((p, i) => {
+        FORM[p].forEach((f, j) => v.filtros[j].frequency.setTargetAtTime(f * TIMBRE, u, i ? 0.03 : 0.02));
+        v.vg.gain.setTargetAtTime(nivel, u, 0.02);
+        v.ng.gain.setTargetAtTime(0, u, 0.01);
+        u += dur * w[i] / s;
+      });
+      return t + dur;
+    }
+
+    
+    function apagarVoz() {
+      if (!voz) return;
+      const v = voz;
+      voz = null;
+      const t = cx.currentTime;
+      v.master.gain.cancelScheduledValues(t);
+      v.master.gain.setTargetAtTime(0, t, 0.02);
+      try {
+        v.osc.stop(t + 0.2);
+        v.lfo.stop(t + 0.2);
+        v.ruido.stop(t + 0.2);
+      } catch (e) {}
+    }
+    
+    function detener() {
+      clearInterval(timer);
+      tos.forEach(clearTimeout);
+      tos = [];
+      apagarVoz();
+    }
+    
+    function cantar(el, msg, lang) {
+      detener();
+      el.textContent = "";
+      const items = analizar(msg, lang);
+      if (!items.length) return;
+      const v = crearVoz();
+      voz = v;
+      const k = 1 / VEL;
+      const T = cx.currentTime;
+      const t0 = T + 0.1;
+      let t = t0;
+      let idx = 3;
+      const max = scale.length - 1;
+    
+      items.forEach(it => {
+        const ini = t;
+        if (it.pausa !== undefined) {
+          v.vg.gain.setTargetAtTime(0, t, 0.03);
+          v.ng.gain.setTargetAtTime(0, t, 0.01);
+          t += it.pausa * k;
+        } else {
+          const h = [...it.on.concat(it.nu, it.co).join("")].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
+          idx = Math.min(max, Math.max(0, idx + (Math.abs(h) % 5) - 2));
+          if (it.cierre === ".") idx = Math.max(0, idx - 2);
+          if (it.cierre === "?") idx = Math.min(max, idx + 2);
+          const midi = base + scale[idx];
+          const hz = 440 * 2 ** ((midi - 69) / 12) * 2 ** ((Math.random() * 12 - 6) / 1200);
+          v.osc.frequency.setTargetAtTime(hz, t, 0.045);
+          it.on.forEach(p => { t = fonema(v, p, t, k); });
+          const dur = ({ ".": 0.5, "?": 0.45, ",": 0.3 }[it.cierre] || 0.17) * k * (0.92 + Math.random() * 0.16);
+          if (it.cierre === ".") v.osc.frequency.setTargetAtTime(hz * 0.9, t + dur * 0.5, 0.12);
+          if (it.cierre === "?") v.osc.frequency.setTargetAtTime(hz * 1.12, t + dur * 0.4, 0.1);
+          t = vocales(v, it.nu, t, dur);
+          it.co.forEach(p => { t = fonema(v, p, t, k); });
+        }
+        tos.push(setTimeout(() => { el.textContent = msg.slice(0, it.fin); }, (ini - T) * 1000));
+      });
+    
+      v.vg.gain.setTargetAtTime(0, t, 0.06);
+      v.ng.gain.setTargetAtTime(0, t, 0.02);
+      const total = (t - T) * 1000;
+      tos.push(setTimeout(() => { el.textContent = msg; }, total));
+      tos.push(setTimeout(() => { if (voz === v) apagarVoz(); }, total + 700));
+    }
+    
+    function dialogoPapu(elPrimo, msg, velocidad = 40) {
+      detener();
+      elPrimo.textContent = "";
+      let i = 0;
+      timer = setInterval(() => {
+        const m = msg[i++];
+        elPrimo.textContent += m;
+        if (m.trim() && !".,!?¿¡".includes(m)) blapblap();
+        if (i >= msg.length) clearInterval(timer);
+      }, velocidad);
+    }
+    
+    const frases = [
+      "¡Hola! Soy Puchi Pelusón.\nEstoy aquí para ti. No estás sola ahora, ni nunca lo estarás.",
+      "Estoy desempleado :( (Gracias crador :D) "
+    ];
+    
+    const puchi = document.getElementById("puchi");
+    const quitDialog = document.getElementById("quitDialog");
+    const dialogo = document.getElementById("dialogo");
+    const texto = document.getElementById("dialogo-texto");
+    const sing_btn = document.getElementById("sing-btn");
+    const love_btn = document.getElementById("love-btn");
+    const sing_now = document.getElementById("sing-now");
+    const sing_prompt_popup = document.getElementById("sing-letter-popup");
+    const overlay = document.getElementById("overlay");
+    const calm_popup = document.getElementById("calm");
+    const stop_calm = document.getElementById("stop-calm");
+    const text_sing = document.getElementById("text-sing");
+
+    stop_calm.addEventListener("click", ()=>{
+      calm_popup.classList.remove("active");
+      stopMusic();
+    });
+    love_btn.addEventListener("click",()=>{
+      
+      calm_popup.classList.add("active");
+      startMusic();
+    });
+
+    
+    function abrirPopup() {
+      text_sing.value = "";
+      sing_prompt_popup.classList.add("active");
+      overlay.classList.add("active");
+    }
+
+    function abrirDraw(){
+        overlay.classList.add("active");
+        document.getElementById("art").classList.add("active");
+    }
+    function cerrarDraw(){
+        overlay.classList.remove("active");
+        document.getElementById("art").classList.remove("active");
+        
+    }
+    
+    document.getElementById("draw-btn").addEventListener("click", ()=>{
+        abrirDraw();
+    });
+    
+    function cerrarPopup() {
+      sing_prompt_popup.classList.remove("active");
+      overlay.classList.remove("active");
+    }
+    
+    sing_btn.addEventListener("click", abrirPopup);
+    overlay.addEventListener("click",()=> {
+      cerrarDraw();
+      cerrarPopup();
+    });
+    
+    sing_now.addEventListener("click", async () => {
+      const msg = text_sing.value.trim();
+      if (!msg) return;
+      const lang = IDIOMA === "auto" ? detectarIdioma(msg) : IDIOMA;
+      await cx.resume();
+      if (lang === "en") await cargarDic();
+      cerrarPopup();
+      dialogo.classList.remove("hidden");
+      cantar(texto, msg, lang);
+    });
+    
+    puchi.addEventListener("click", () => {
+      cx.resume();
+      dialogo.classList.remove("hidden");
+      const random = Math.floor(Math.random() * frases.length);
+      dialogoPapu(texto, frases[random]);
+    });
+    
+    quitDialog.addEventListener("click", () => {
+      dialogo.classList.add("hidden");
+      detener();
+    });
+
+    const DRAWS = ["../../assets/pl/sun.png","../../assets/pl/love.jpg"];
+    
+    let actualDraw = "";
+    const draw_img = document.getElementById("draw-img");
+    const pelushi_draw = document.getElementById("pelushi-draw");
+    const paint = document.getElementById("paint");
+    paint.addEventListener("click",()=>{
+        drawingMode = true;
+        draw_board.classList.remove("hidden");
+        draw_img.src= "";
+        document.getElementById("bunny-add").classList.add("invisible");
+        
+    });
+
+    
+    const download_draw = document.getElementById("download-draw");
+    let drawingMode = true;
+    function downloadDraw(url, filename) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    }
+    async function downloadPainting() {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+    
+        const drawBoard = document.getElementById("draw-board");
+        const rect = drawBoard.getBoundingClientRect();
+    
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+    
+        
+        if (draw_img.complete && draw_img.naturalWidth > 0) {
+            const scale = Math.min(
+                canvas.width / draw_img.naturalWidth,
+                canvas.height / draw_img.naturalHeight
+            );
+    
+            const width = draw_img.naturalWidth * scale;
+            const height = draw_img.naturalHeight * scale;
+    
+            ctx.drawImage(
+                draw_img,
+                (canvas.width - width) / 2,
+                (canvas.height - height) / 2,
+                width,
+                height
+            );
+        }
+    
+        
+        drawBoard.querySelectorAll(".stain").forEach(stain => {
+            const x = parseFloat(stain.style.left);
+            const y = parseFloat(stain.style.top);
+            const width = parseFloat(stain.style.width);
+            const height = parseFloat(stain.style.height);
+    
+            ctx.fillStyle = stain.style.background;
+            ctx.beginPath();
+            ctx.ellipse(x, y, width / 2, height / 2, 0, 0, Math.PI * 2);
+            ctx.fill();
+        });
+    
+        
+        const link = document.createElement("a");
+        link.download = "marryme.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    }
+
+    download_draw.addEventListener("click", () => {
+        if (drawingMode) {
+            downloadPainting();
+        } else if (actualDraw) {
+            const filename = actualDraw.split("/").pop();
+            downloadDraw(actualDraw, filename);
+        }
+    });
+    pelushi_draw.addEventListener("click",()=>{
+      drawingMode = false;
+      draw_board.classList.add("hidden");
+      document.getElementById("bunny-add").classList.remove("invisible");
+      setTimeout(()=>{
+        const random = Math.floor(Math.random()*DRAWS.length);
+        draw_img.src = DRAWS[random];
+        actualDraw = DRAWS[random];
+        document.getElementById("bunny-add").classList.add("invisible");
+        
+      }, 2000);
+      
+    });
+
+   
+
+    const draw_board = document.getElementById("draw-board");
+    
+    let painting = false;
+    let lastX = 0;
+    let widthBrush = 10;
+    let heightBrush = 10;
+    let lastY = 0;
+    const spacing = 0;
+    const brushSize = document.getElementById("size-brush");
+    const bSize = document.getElementById("size-brush-parent");
+    
+    brushSize.style.width = `${widthBrush}px`;
+    brushSize.style.height = `${heightBrush}px`;
+
+    bSize.addEventListener("wheel", (e) => {
+        e.preventDefault();
+    
+        if (e.deltaY < 0) {
+            widthBrush += 2;
+        } else {
+            widthBrush -= 2;
+        }
+    
+        widthBrush = Math.max(5, Math.min(widthBrush, 30));
+    
+        heightBrush = widthBrush;
+    
+        brushSize.style.width = `${widthBrush}px`;
+        brushSize.style.height = `${heightBrush}px`;
+    }, { passive: false });
+    function createStain(x, y) {
+        const rect = draw_board.getBoundingClientRect();
+    
+        const stain = document.createElement("div");
+        stain.classList.add("stain");
+        stain.style.position = "absolute";
+        stain.style.left = `${x}px`;
+        stain.style.top = `${y}px`;
+        stain.style.width = `${widthBrush}px`;
+        stain.style.height = `${heightBrush}px`;
+        stain.style.background = brushColor.value;
+        stain.style.borderRadius = "50%";
+        stain.style.transform = "translate(-50%, -50%)";
+        stain.style.pointerEvents = "none";
+    
+        draw_board.appendChild(stain);
+    }
+    
+    
+    draw_board.addEventListener("pointerdown", (e) => {
+        painting = true;
+        draw_board.setPointerCapture(e.pointerId);
+        const rect = draw_board.getBoundingClientRect();
+        lastX = e.clientX - rect.left;
+        lastY = e.clientY - rect.top;
+        createStain(lastX, lastY);
+    });
+    
+    
+    draw_board.addEventListener("pointermove", (e) => {
+        if (!painting) return;
+        const rect = draw_board.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const distance = Math.hypot(x - lastX, y - lastY);
+
+        if(distance >= spacing){
+          createStain(x, y);
+          lastX=x;
+          lastY = y;
+        }
+    });
+    
+    
+    draw_board.addEventListener("pointerup", () => {
+        painting = false;
+    });
+    
+    draw_board.addEventListener("pointercancel", () => {
+        painting = false;
+    });
+
+    const openColor = document.getElementById("color-pincel-btn");
+    const brushColor = document.getElementById("brush-color");
+    brushColor.value = "#000000";
+    openColor.addEventListener("click",()=>{
+        brushColor.click();
+        
+    });
+    openColor.style.background = brushColor.value;
+    brushColor.addEventListener("change",()=>{
+      openColor.style.background = brushColor.value;
+      
+    })
+
+    const removeAll = document.getElementById("delete-draw");
+    removeAll.addEventListener("click", ()=>{
+      console.log("removeAll");
+      draw_board.querySelectorAll(".stain").forEach(stain=>{
+          stain.remove();
+      });
+    });
+    
+    const songs = ["../../music/harry1.opus", "../../music/harry2.opus","../../music/harry3.opus","../../music/harry4.opus","../../music/harry5.opus","../../music/harry6.opus", "../../music/harry7.opus"];
+    const music = document.getElementById("background-music-marrymemaria");
+
+    music.volume = 0.3;
+    let pl = [];
+    let currentSong = 0;
+
+    function shuffleado(){
+      pl = [...songs];
+      for (let i=pl.length - 1; i>0;i--){
+        const r = Math.floor(Math.random()*(i+1));
+
+        [pl[i], pl[r]] =[pl[r],pl[i]];
+      }
+
+      currentSong = 0;
+    }
+
+    function nextSong() {
+        
+        if (currentSong >= pl.length) {
+            shuffleado();
+        }
+    
+        music.src = pl[currentSong];
+        currentSong++;
+    
+        music.play().catch(error => {
+            console.log("No se pudo reproducir la pl:", error);
+        });
+    }
+
+    music.addEventListener("ended", nextSong);
+
+    function startMusic() {
+        if (pl.length === 0) {
+            shuffleado();
+        }
+    
+        nextSong();
+    }
+
+    function stopMusic() {
+        music.pause();
+        music.currentTime = 0;
+        pl= [];
+        currentSong = 0;
+    }
+    </script>
+</body>
+</html>
