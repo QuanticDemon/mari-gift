@@ -5,14 +5,14 @@ class MusicPlayer extends HTMLElement {
 
         const ops = [
             { text: "Controls" },
-            { text: "Playlists" },
-            { text: "Search" }
+            { text: "Playlists" }
+            
         ];
 
         const pls = [
             { text: "My music",     icon: "󰏒", link: "https://www.youtube.com/embed/videoseries?list=PLMcztts2Q0CQ" },
-            { text: "Relax music",  icon: "󰬇", link: "https://www.youtube.com/embed/videoseries?list=PLMcztts2Q0CQ" },
-            { text: "Relax Noise",  icon: "󰒲", link: "https://www.youtube.com/watch?v=asBD4hFpH4Y&list=PL_ZAb4bRN3_1zpdSe9LcfxbilHUSiq6VR" },
+            { text: "Relax music",  icon: "󰬇", link: "https://www.youtube.com/embed/videoseries?list=PLXZ1xZzsUkow&si=gYoNB5R3uWXdFugU" },
+            { text: "Relax Noise",  icon: "󰒲", link: "https://www.youtube.com/embed/videoseries?list=PLBHZD63lc2Bw&si=WvwTnyG86RTYAERN" },
             { text: "Justin Music", icon: "♫", link: "https://www.youtube.com/embed/videoseries?list=PLMOTAmst6KLw" }
         ].map(p => ({ ...p, id: new URL(p.link).searchParams.get("list") }));
 
@@ -54,7 +54,7 @@ class MusicPlayer extends HTMLElement {
 
                 <div class="player-controls-view w-full h-full gap-0 flex-col flex justify-center items-center bg-mist-800">
 
-                    <div id="yt-wrap" class="h-40 w-60 p-2 bg-[#d2a66e]  rounded-lg"></div>
+                    <div id="yt-wrap" class="h-40 w-60 p-2 bg-[#d2a66e] overflow-clip rounded-3xl"></div>
 
                     <div class="flex flex-col items-center justify-center gap-4 bg-[#d2a66e]">
                     <p id="status" class="mt-1 h-4 w-[90%] truncate text-center text-[11px] text-amber-400"></p>

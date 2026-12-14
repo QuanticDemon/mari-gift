@@ -6,7 +6,7 @@
 	<title>Puchi Peluson</title>
 	<link rel="stylesheet" href="../../output.css">
 </head>
-<body class="bg-[url('../../assets/pl/interior.png')] bg-cover  font-nerd">
+<body class="bg-[url('./assets/pl/interior.png')] bg-cover  font-nerd">
     <div class="min-h-screen w-full bg-black/40 absolute"></div>
     <main class="min-h-screen flex flex-col relative">
         <button type="button" id="back-btn" aria-label="Volver" onclick="location.href='../Relax.html'"
@@ -527,7 +527,47 @@
     
     const frases = [
       "¡Hola! Soy Puchi Pelusón.\nEstoy aquí para ti. No estás sola ahora, ni nunca lo estarás.",
-      "Estoy desempleado :( (Gracias crador :D) "
+      "Estoy desempleado :( (Gracias creador :D)",
+      "Estoy desempleado, pero tengo un puesto fijo: ser tu peluche. Y lo hago con mucho cariño.",
+      "Soy suave por fuera y fuerte por dentro. Como tú.",
+      "¿Un abrazo? Es gratis y no caduca.",
+      "Oye, ¿ya tomaste agua hoy? Los peluches también cuidamos.",
+      "Si hoy fue un día pesado, recuéstate en mí. Soy bien blandito, está comprobado.",
+      "No tengo las piernas muy largas, pero igual iría hasta el fin del mundo por ti.",
+      "Dicen que los peluches no tenemos corazón. Mentira: el mío es de algodón y es todo tuyo.",
+      "Tus secretos están a salvo conmigo. Lo juro por mi relleno.",
+      "Hoy te toca descansar un poquito. Yo me encargo de cuidar tu lugar.",
+      "Eres la persona más linda que conozco. Conozco a poca gente, pero igual.",
+      "Mi creador dice que eres lo mejor que le ha pasado. Yo solo soy el mensajero.",
+      "¿Sabías que cuando sonríes me da cosquillas en el relleno?",
+      "No sé mucho de la vida, pero sé que mereces cosas bonitas. Todas.",
+      "Respira hondo conmigo. Adentro... afuera... ¿Ves? Ya mejor.",
+      "Estoy aquí las 24 horas. No duermo, no me canso y no cobro. Bueno, un abrazo de vez en cuando.",
+      "Aunque estés lejos, yo me quedo aquí cuidando todo.",
+      "Ten paciencia contigo, mi niña. Vas más lejos de lo que crees.",
+      "Si un día no tienes ganas de nada, también está bien. Yo me quedo contigo sin pedir nada.",
+      "Un día a la vez, Mari. Y si hoy solo lograste respirar, ya fue un buen día.",
+      "¿Sabes por qué los peluches somos buenos escuchando? Porque no interrumpimos. Es mi superpoder.",
+      "Hoy estás brillando y no sé si lo notas. Yo sí, y tengo muy buena vista para ser de felpa.",
+      "Mi misión es hacerte sentir segura. Hasta ahora voy ganando.",
+      "Si me aprietas muy fuerte no me quejo. Aguanto lo que sea por ti.",
+      "Hay días de sol y días de lluvia, pero siempre hay un peluche esperándote.",
+      "Cuando no sepas qué hacer, abrázame y pregúntame. No sé la respuesta, pero siempre ayuda.",
+      "Qué orgullo verte seguir adelante. De verdad, estoy muy orgulloso de ti.",
+      "Yo tengo el relleno medio chueco y aun así me quieres, ¿no? Tú tampoco tienes que ser perfecta.",
+      "Hoy me puse mi mejor cara de peluche para sacarte una sonrisa. ¿Funcionó?",
+      "No olvides comer algo rico hoy. Lo digo en serio, aunque yo no coma.",
+      "Eres valiente, aunque no lo sientas. A mí me consta.",
+      "Aquí estás a salvo. Siempre.",
+      "Si lloras, prometo no mirar. Bueno, un poquito, para saber si necesitas un abrazo.",
+      "Pssst... ven. ¿Sabes qué? Te quiero. Eso era todo.",
+      "El mundo se pone un poco más suave cuando me abrazas. Pruébalo.",
+      "Buenos días, buenas tardes o buenas noches: sea la hora que sea, me alegra verte.",
+      "Un secreto de peluche: ningún problema se ve tan grande después de un abrazo.",
+      "Si aparece un dementor, yo te protejo con mi Patronus de algodón.",
+      "¡Accio abrazo! ¿Ves? Funciona.",
+      "No estás sola ni cuando crees que lo estás. Lo vengo diciendo desde el principio.",
+      "Dormir bien también es un logro. Ve con calma, que yo cuido tus sueños."
     ];
     
     const puchi = document.getElementById("puchi");
@@ -608,7 +648,7 @@
       detener();
     });
 
-    const DRAWS = ["../../assets/pl/sun.png","../../assets/pl/love.jpg"];
+    const DRAWS = ["../../assets/pl/sun.png","../../assets/pl/love.jpg","../../assets/pl/three.png","../../assets/pl/zip.png","../../assets/pl/cat.png"];
     
     let actualDraw = "";
     const draw_img = document.getElementById("draw-img");

@@ -2,8 +2,8 @@ class NavMenu extends HTMLElement{
   connectedCallback() {
     const links = [
       { href: "./Home.html", text: "Home"},
-      { href: "./Relax.html", text: "Relax" },
-      { href: "./Settings.html", text: "Settings" }
+      { href: "./Relax.html", text: "Relax" }
+      
     ];
     
     const actualPage = location.pathname.split("/").pop() || "Home.html";
